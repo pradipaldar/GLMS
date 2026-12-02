@@ -1,0 +1,175 @@
+{
+  "info": {
+    "name": "GLMS Scheme Master Maker Checker",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": "PASTE_VALID_JWT_HERE"
+    },
+    {
+      "key": "schemeId",
+      "value": "1"
+    },
+    {
+      "key": "approvalId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Maker - Save Draft",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"schemeMode\": \"PFMS\",\n  \"pfmsModelType\": \"Model A\",\n  \"schemeType\": \"Education\",\n  \"schemeName\": \"Education Development Scheme\",\n  \"schemeCode\": \"GLMS-TEST-001\",\n  \"stateContribution\": 40,\n  \"centralContribution\": 60,\n  \"documentUpload\": \"education.pdf\",\n  \"remarks1\": \"Initial maker draft\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/scheme-master/draft"
+      }
+    },
+    {
+      "name": "Maker - Submit Draft",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/scheme-master/{{schemeId}}/submit?reason=New%20scheme%20creation"
+      }
+    },
+    {
+      "name": "Checker - Pending Approvals",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/scheme-approvals/pending"
+      }
+    },
+    {
+      "name": "Checker - Approve",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"remarks\": \"Reviewed and verified\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/scheme-approvals/{{approvalId}}/approve"
+      }
+    },
+    {
+      "name": "Checker - Reject",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"remarks\": \"Please correct the submitted scheme details\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/scheme-approvals/{{approvalId}}/reject"
+      }
+    },
+    {
+      "name": "Maker - Submit Modification",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"schemeMode\": \"PFMS\",\n  \"pfmsModelType\": \"Model A\",\n  \"schemeType\": \"Education\",\n  \"schemeName\": \"Updated Education Development Scheme\",\n  \"schemeCode\": \"GLMS-TEST-001\",\n  \"stateContribution\": 20,\n  \"centralContribution\": 80,\n  \"documentUpload\": \"education.pdf\",\n  \"remarks1\": \"Modification request\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/scheme-master/{{schemeId}}/modify?reason=Update%20contribution%20details"
+      }
+    },
+    {
+      "name": "Search Schemes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/scheme-master?page=0&size=10"
+      }
+    },
+    {
+      "name": "Get Scheme By ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/scheme-master/{{schemeId}}"
+      }
+    },
+    {
+      "name": "Scheme Audit History",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/scheme-master/{{schemeId}}/history"
+      }
+    }
+  ]
+}

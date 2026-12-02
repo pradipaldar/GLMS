@@ -1,0 +1,264 @@
+{
+  "info": {
+    "name": "GLMS Integrated Backend",
+    "description": "Login and four integrated master modules.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"maker01\",\n  \"password\": \"YOUR_PASSWORD\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.accessToken) pm.collectionVariables.set('token', body.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Current user and modules",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scheme Master",
+      "item": [
+        {
+          "name": "Search schemes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/scheme-master"
+          }
+        },
+        {
+          "name": "Get scheme by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/scheme-master/{{schemeId}}"
+          }
+        },
+        {
+          "name": "Create scheme draft",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/scheme-master/draft",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schemeMode\": \"PFMS\",\n  \"pfmsModelType\": \"SNA Model-II\",\n  \"schemeType\": \"DBT\",\n  \"schemeName\": \"Demo Government Scheme\",\n  \"schemeCode\": \"DEMO-GLMS-001\",\n  \"stateContribution\": 20,\n  \"centralContribution\": 80,\n  \"documentUpload\": null,\n  \"remarks1\": \"Created from Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer Master",
+      "item": [
+        {
+          "name": "Search customers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/customers/search"
+          }
+        },
+        {
+          "name": "Create customer draft",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/customers/draft",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"DEMO-CUST-001\",\n  \"customerName\": \"Demo Government Department\",\n  \"customerAddress\": \"Mumbai, Maharashtra\",\n  \"contactPersonName\": \"Demo Contact\",\n  \"contactMobile\": \"9876543210\",\n  \"contactEmail\": \"demo@example.gov.in\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Account Master",
+      "item": [
+        {
+          "name": "Search accounts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/accounts/search"
+          }
+        },
+        {
+          "name": "Submit account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/accounts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"000123456789\",\n  \"accountName\": \"Demo Scheme Account\",\n  \"accountType\": \"CURRENT\",\n  \"purpose\": \"PAYMENT\",\n  \"ifsc\": \"ABCD0123456\",\n  \"branchCode\": \"012345\",\n  \"currency\": \"INR\",\n  \"customerIds\": [\n    \"DEMO-CUST-001\"\n  ],\n  \"schemeCodes\": [\n    \"DEMO-GLMS-001\"\n  ],\n  \"defaultForPurpose\": true,\n  \"effectiveFrom\": \"2026-12-01\",\n  \"effectiveTo\": null,\n  \"remarks\": \"CBS validation integration pending\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Component Master",
+      "item": [
+        {
+          "name": "Search components",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/components/search"
+          }
+        },
+        {
+          "name": "Create component draft",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/components/draft",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"componentCode\": \"DEMO-CMP-001\",\n  \"componentName\": \"Demo Component\",\n  \"description\": \"Demo component for testing\",\n  \"applicableSchemeIds\": [\n    \"DEMO-GLMS-001\"\n  ],\n  \"applicableCustomerIds\": [\n    \"DEMO-CUST-001\"\n  ],\n  \"effectiveFrom\": \"2026-12-01\",\n  \"effectiveTo\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "schemeId",
+      "value": "1"
+    }
+  ]
+}

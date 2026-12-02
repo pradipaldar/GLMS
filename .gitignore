@@ -1,0 +1,14 @@
+target/
+.classpath
+.project
+.settings/
+.metadata/
+*.log
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+
+src/main/resources/application.properties
